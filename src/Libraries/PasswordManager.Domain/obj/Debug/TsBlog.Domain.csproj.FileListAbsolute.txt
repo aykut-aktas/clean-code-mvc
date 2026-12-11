@@ -1,0 +1,8 @@
+C:\MyProjects\AKINSOFT\PasswordManager\src\Libraries\TsBlog.Domain\bin\Debug\TsBlog.Domain.dll
+C:\MyProjects\AKINSOFT\PasswordManager\src\Libraries\TsBlog.Domain\bin\Debug\TsBlog.Domain.pdb
+C:\MyProjects\AKINSOFT\PasswordManager\src\Libraries\TsBlog.Domain\bin\Debug\SqlSugar.dll
+C:\MyProjects\AKINSOFT\PasswordManager\src\Libraries\TsBlog.Domain\obj\Debug\TsBlog.Domain.csproj.AssemblyReference.cache
+C:\MyProjects\AKINSOFT\PasswordManager\src\Libraries\TsBlog.Domain\obj\Debug\TsBlog.Domain.csproj.CoreCompileInputs.cache
+C:\MyProjects\AKINSOFT\PasswordManager\src\Libraries\TsBlog.Domain\obj\Debug\TsBlog.D.56E05E25.Up2Date
+C:\MyProjects\AKINSOFT\PasswordManager\src\Libraries\TsBlog.Domain\obj\Debug\TsBlog.Domain.dll
+C:\MyProjects\AKINSOFT\PasswordManager\src\Libraries\TsBlog.Domain\obj\Debug\TsBlog.Domain.pdb

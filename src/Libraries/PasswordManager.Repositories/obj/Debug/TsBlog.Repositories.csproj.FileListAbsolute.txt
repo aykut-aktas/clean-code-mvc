@@ -1,0 +1,17 @@
+C:\MyProjects\AKINSOFT\PasswordManager\src\Libraries\TsBlog.Repositories\bin\Debug\TsBlog.Repositories.dll.config
+C:\MyProjects\AKINSOFT\PasswordManager\src\Libraries\TsBlog.Repositories\bin\Debug\TsBlog.Repositories.dll
+C:\MyProjects\AKINSOFT\PasswordManager\src\Libraries\TsBlog.Repositories\bin\Debug\TsBlog.Repositories.pdb
+C:\MyProjects\AKINSOFT\PasswordManager\src\Libraries\TsBlog.Repositories\bin\Debug\Google.Protobuf.dll
+C:\MyProjects\AKINSOFT\PasswordManager\src\Libraries\TsBlog.Repositories\bin\Debug\MySql.Data.dll
+C:\MyProjects\AKINSOFT\PasswordManager\src\Libraries\TsBlog.Repositories\bin\Debug\MySqlSugar.dll
+C:\MyProjects\AKINSOFT\PasswordManager\src\Libraries\TsBlog.Repositories\bin\Debug\SqlSugar.dll
+C:\MyProjects\AKINSOFT\PasswordManager\src\Libraries\TsBlog.Repositories\bin\Debug\TsBlog.Domain.dll
+C:\MyProjects\AKINSOFT\PasswordManager\src\Libraries\TsBlog.Repositories\bin\Debug\TsBlog.Domain.pdb
+C:\MyProjects\AKINSOFT\PasswordManager\src\Libraries\TsBlog.Repositories\bin\Debug\Google.Protobuf.xml
+C:\MyProjects\AKINSOFT\PasswordManager\src\Libraries\TsBlog.Repositories\bin\Debug\MySql.Data.xml
+C:\MyProjects\AKINSOFT\PasswordManager\src\Libraries\TsBlog.Repositories\bin\Debug\MySqlSugar.xml
+C:\MyProjects\AKINSOFT\PasswordManager\src\Libraries\TsBlog.Repositories\obj\Debug\TsBlog.Repositories.csproj.AssemblyReference.cache
+C:\MyProjects\AKINSOFT\PasswordManager\src\Libraries\TsBlog.Repositories\obj\Debug\TsBlog.Repositories.csproj.CoreCompileInputs.cache
+C:\MyProjects\AKINSOFT\PasswordManager\src\Libraries\TsBlog.Repositories\obj\Debug\TsBlog.R.69DB2820.Up2Date
+C:\MyProjects\AKINSOFT\PasswordManager\src\Libraries\TsBlog.Repositories\obj\Debug\TsBlog.Repositories.dll
+C:\MyProjects\AKINSOFT\PasswordManager\src\Libraries\TsBlog.Repositories\obj\Debug\TsBlog.Repositories.pdb

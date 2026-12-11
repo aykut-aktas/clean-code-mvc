@@ -1,0 +1,6 @@
+C:\MyProjects\AKINSOFT\PasswordManager\src\Libraries\TsBlog.ViewModel\bin\Debug\TsBlog.ViewModel.dll
+C:\MyProjects\AKINSOFT\PasswordManager\src\Libraries\TsBlog.ViewModel\bin\Debug\TsBlog.ViewModel.pdb
+C:\MyProjects\AKINSOFT\PasswordManager\src\Libraries\TsBlog.ViewModel\obj\Debug\TsBlog.ViewModel.csproj.AssemblyReference.cache
+C:\MyProjects\AKINSOFT\PasswordManager\src\Libraries\TsBlog.ViewModel\obj\Debug\TsBlog.ViewModel.csproj.CoreCompileInputs.cache
+C:\MyProjects\AKINSOFT\PasswordManager\src\Libraries\TsBlog.ViewModel\obj\Debug\TsBlog.ViewModel.dll
+C:\MyProjects\AKINSOFT\PasswordManager\src\Libraries\TsBlog.ViewModel\obj\Debug\TsBlog.ViewModel.pdb

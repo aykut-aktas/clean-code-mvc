@@ -1,0 +1,17 @@
+C:\MyProjects\AKINSOFT\PasswordManager\src\Libraries\TsBlog.AutoMapperConfig\bin\Debug\TsBlog.AutoMapperConfig.dll
+C:\MyProjects\AKINSOFT\PasswordManager\src\Libraries\TsBlog.AutoMapperConfig\bin\Debug\TsBlog.AutoMapperConfig.pdb
+C:\MyProjects\AKINSOFT\PasswordManager\src\Libraries\TsBlog.AutoMapperConfig\bin\Debug\AutoMapper.dll
+C:\MyProjects\AKINSOFT\PasswordManager\src\Libraries\TsBlog.AutoMapperConfig\bin\Debug\System.ValueTuple.dll
+C:\MyProjects\AKINSOFT\PasswordManager\src\Libraries\TsBlog.AutoMapperConfig\bin\Debug\TsBlog.Domain.dll
+C:\MyProjects\AKINSOFT\PasswordManager\src\Libraries\TsBlog.AutoMapperConfig\bin\Debug\TsBlog.ViewModel.dll
+C:\MyProjects\AKINSOFT\PasswordManager\src\Libraries\TsBlog.AutoMapperConfig\bin\Debug\SqlSugar.dll
+C:\MyProjects\AKINSOFT\PasswordManager\src\Libraries\TsBlog.AutoMapperConfig\bin\Debug\TsBlog.Domain.pdb
+C:\MyProjects\AKINSOFT\PasswordManager\src\Libraries\TsBlog.AutoMapperConfig\bin\Debug\TsBlog.ViewModel.pdb
+C:\MyProjects\AKINSOFT\PasswordManager\src\Libraries\TsBlog.AutoMapperConfig\bin\Debug\AutoMapper.pdb
+C:\MyProjects\AKINSOFT\PasswordManager\src\Libraries\TsBlog.AutoMapperConfig\bin\Debug\AutoMapper.xml
+C:\MyProjects\AKINSOFT\PasswordManager\src\Libraries\TsBlog.AutoMapperConfig\bin\Debug\System.ValueTuple.xml
+C:\MyProjects\AKINSOFT\PasswordManager\src\Libraries\TsBlog.AutoMapperConfig\obj\Debug\TsBlog.AutoMapperConfig.csproj.AssemblyReference.cache
+C:\MyProjects\AKINSOFT\PasswordManager\src\Libraries\TsBlog.AutoMapperConfig\obj\Debug\TsBlog.AutoMapperConfig.csproj.CoreCompileInputs.cache
+C:\MyProjects\AKINSOFT\PasswordManager\src\Libraries\TsBlog.AutoMapperConfig\obj\Debug\TsBlog.A.06DEBB4F.Up2Date
+C:\MyProjects\AKINSOFT\PasswordManager\src\Libraries\TsBlog.AutoMapperConfig\obj\Debug\TsBlog.AutoMapperConfig.dll
+C:\MyProjects\AKINSOFT\PasswordManager\src\Libraries\TsBlog.AutoMapperConfig\obj\Debug\TsBlog.AutoMapperConfig.pdb

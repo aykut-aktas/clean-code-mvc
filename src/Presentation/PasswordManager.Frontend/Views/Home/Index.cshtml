@@ -1,0 +1,133 @@
+﻿@using PagedList
+@using PagedList.Mvc
+
+@model IEnumerable<PasswordManager.ViewModel.PasswordRecord.PasswordRecordViewModel>
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "ASP.NET MVC 5";
+}
+
+<div class="jumbotron">
+    <h1>Merhaba,</h1>
+    <p>Şifrelerim sayfasına hoşgeldiniz!</p>
+    <p>
+        <a href="@Url.Action("Create", "PasswordRecord")" class="btn btn-primary btn-lg">
+            <span class="glyphicon glyphicon-plus"></span> Yeni Şifre Ekle
+        </a>
+    </p>
+</div>
+
+<!-- Arama Formu -->
+<div class="row">
+    <div class="col-md-6">
+        @using (Html.BeginForm("Index", "Home", FormMethod.Get, new { @class = "form-inline" }))
+        {
+            <div class="input-group">
+                <input type="text" name="search" class="form-control" placeholder="Şifrelerde ara..." value="@ViewBag.SearchTerm">
+                <span class="input-group-btn">
+                    <button class="btn btn-default" type="submit">
+                        <span class="glyphicon glyphicon-search"></span> Ara
+                    </button>
+                </span>
+            </div>
+        }
+    </div>
+    <div class="col-md-6 text-right">
+        <strong class="post-title">Şifre Listesi: @(Model.Count())</strong>
+    </div>
+</div>
+
+<hr />
+
+<!-- Kategori Filtreleme -->
+@if (ViewBag.Categories != null && ((IEnumerable<string>)ViewBag.Categories).Any())
+{
+    <div class="row">
+        <div class="col-md-12">
+            <div class="btn-group" role="group">
+                <a href="@Url.Action("Index", "Home")" class="btn btn-default">Tümü</a>
+                @foreach (var category in ViewBag.Categories)
+                {
+                    <a href="@Url.Action("Index", "Home", new { category = category })" class="btn btn-default">@category</a>
+                }
+            </div>
+        </div>
+    </div>
+    <hr />
+}
+
+<ul class="list-unstyled post-item-box">
+    @if (!Model.Any())
+    {
+        <li class="text-center">
+            <div class="alert alert-info">
+                <h4>Şifre kaydı bulunamadı</h4>
+                <p>Şifre kaydı oluşturmak için "Yeni Şifre Ekle" butonuna tıklayın.</p>
+                <br />
+                <a href="@Url.Action("Create", "PasswordRecord")" class="btn btn-primary">
+                    <span class="glyphicon glyphicon-plus"></span> Yeni Şifre Ekle
+                </a>
+            </div>
+        </li>
+    }
+    else
+    {
+        foreach (var p in Model)
+        {
+            <li class="panel panel-default">
+                <div class="panel-body">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <h4>
+                                <a href="@Url.Action("Details", "PasswordRecord", new { id = p.Id })">@p.Title</a>
+                                <small class="label label-info">@p.Category</small>
+                            </h4>
+                            <br/>
+                            <p class="text-muted">
+                                <strong>URL:</strong> @p.Url<br />
+                                <strong>Kullanıcı Adı:</strong> @p.Username<br />
+                                @if (!string.IsNullOrEmpty(p.Notes))
+                                {
+                                    <strong>Notlar:</strong> @(p.Notes.Length > 100 ? p.Notes.Substring(0, 100) + "..." : p.Notes)
+                                }
+                            </p>
+                        </div>
+                        <div class="col-md-4 text-right">
+                            <p class="text-muted small">
+                                <strong>Oluşturulma:</strong> @p.CreatedDate.ToString("dd.MM.yyyy HH:mm")<br />
+                                <strong>Son Güncelleme:</strong> @p.ModifiedDate.ToString("dd.MM.yyyy HH:mm")
+                            </p>
+                            <br/>
+                            <div class="btn-group">
+                                <a href="@Url.Action("Details", "PasswordRecord", new { id = p.Id })" class="btn btn-sm btn-info">
+                                    <span class="glyphicon glyphicon-eye-open"></span> Detay
+                                </a>
+                                <a href="@Url.Action("Edit", "PasswordRecord", new { id = p.Id })" class="btn btn-sm btn-warning">
+                                    <span class="glyphicon glyphicon-edit"></span> Düzenle
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </li>
+        }
+    }
+</ul>
+
+@if (Model.Any())
+{
+    <div class="text-center">
+        @Html.PagedListPager((IPagedList)ViewBag.Pagination, page => Url.Action("index", new { page, search = ViewBag.SearchTerm }), new PagedListRenderOptions
+        {
+            LinkToFirstPageFormat = "« İlk",
+            LinkToPreviousPageFormat = "‹ Önceki",
+            LinkToNextPageFormat = "Sonraki ›",
+            LinkToLastPageFormat = "Son »",
+            DisplayLinkToFirstPage = PagedListDisplayMode.IfNeeded,
+            DisplayLinkToLastPage = PagedListDisplayMode.IfNeeded,
+            DisplayEllipsesWhenNotShowingAllPageNumbers = true,
+            MaximumPageNumbersToDisplay = 5
+        })
+    </div>
+}

@@ -1,0 +1,309 @@
+﻿@model PasswordManager.ViewModel.PasswordRecord.PasswordRecordViewModel
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "Şifre Detayları - " + Model.Title;
+}
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-8 col-md-offset-2">
+            <div class="panel panel-primary">
+                <div class="panel-heading">
+                    <div class="panel-title">
+                        <h3 style="margin: 0; display: inline;">@Model.Title</h3>
+                        <span class="label label-info pull-right">@Model.Category</span>
+                    </div>
+                </div>
+                <div class="panel-body">
+                    <!-- Temel Bilgiler -->
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h4>Hesap Bilgileri</h4>
+                            <dl class="dl-horizontal">
+                                <dt>URL:</dt>
+                                <dd>
+                                    @if (!string.IsNullOrEmpty(Model.Url))
+                                    {
+                                        <a href="@Model.Url" target="_blank" class="btn btn-link" style="padding: 0; border: none;">
+                                            @Model.Url
+                                            <span class="glyphicon glyphicon-new-window" style="font-size: 0.8em;"></span>
+                                        </a>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">Belirtilmemiş</span>
+                                    }
+                                </dd>
+
+                                <dt>Kullanıcı Adı:</dt>
+                                <dd>
+                                    <div class="input-group">
+                                        <input type="text" class="form-control" id="usernameField" value="@Model.Username" readonly style="background: white;">
+                                        <span class="input-group-btn">
+                                            <button class="btn btn-default" type="button" id="copyUsername">
+                                                <span class="glyphicon glyphicon-copy"></span>
+                                            </button>
+                                        </span>
+                                    </div>
+                                </dd>
+
+                                <dt>Şifre:</dt>
+                                <dd>
+                                    <div class="input-group">
+                                        <input type="password" class="form-control" id="passwordField" value="@Model.Password" readonly style="background: white;">
+                                        <span class="input-group-btn">
+                                            <button class="btn btn-default" type="button" id="togglePassword">
+                                                <span class="glyphicon glyphicon-eye-open"></span>
+                                            </button>
+                                            <button class="btn btn-default" type="button" id="copyPassword">
+                                                <span class="glyphicon glyphicon-copy"></span>
+                                            </button>
+                                        </span>
+                                    </div>
+                                </dd>
+                            </dl>
+                        </div>
+
+                        <div class="col-md-6">
+                            <h4>Diğer Bilgiler</h4>
+                            <dl class="dl-horizontal">
+                                <dt>Kategori:</dt>
+                                <dd>
+                                    <span class="label label-info">@Model.Category</span>
+                                </dd>
+
+                                <dt>Oluşturulma:</dt>
+                                <dd>@Model.CreatedDate.ToString("dd.MM.yyyy HH:mm")</dd>
+
+                                <dt>Son Güncelleme:</dt>
+                                <dd>@Model.ModifiedDate.ToString("dd.MM.yyyy HH:mm")</dd>
+
+                                <dt>Şifre Gücü:</dt>
+                                <dd>
+                                    @{
+                                        var strengthClass = "";
+                                        var strengthText = "";
+                                        switch (Model.PasswordStrength.ToLower())
+                                        {
+                                            case "güçlü":
+                                                strengthClass = "label-success";
+                                                strengthText = "Güçlü";
+                                                break;
+                                            case "orta":
+                                                strengthClass = "label-warning";
+                                                strengthText = "Orta";
+                                                break;
+                                            case "zayıf":
+                                                strengthClass = "label-danger";
+                                                strengthText = "Zayıf";
+                                                break;
+                                            default:
+                                                strengthClass = "label-default";
+                                                strengthText = "Belirsiz";
+                                                break;
+                                        }
+                                    }
+                                    <span class="label @strengthClass">@strengthText</span>
+                                </dd>
+                            </dl>
+                        </div>
+                    </div>
+
+                    <!-- Notlar -->
+                    @if (!string.IsNullOrEmpty(Model.Notes))
+                    {
+                        <div class="row">
+                            <div class="col-md-12">
+                                <h4>Notlar</h4>
+                                <div class="well" style="background: #f8f9fa; border: 1px solid #e9ecef;">
+                                    @Html.Raw(Model.Notes.Replace("\n", "<br>"))
+                                </div>
+                            </div>
+                        </div>
+                    }
+
+                    <!-- Hızlı İşlemler -->
+                    <div class="row">
+                        <div class="col-md-12">
+                            <h4>Hızlı İşlemler</h4>
+                            <div class="btn-group" role="group">
+                                <button type="button" class="btn btn-success" id="copyAll">
+                                    <span class="glyphicon glyphicon-copy"></span> Tümünü Kopyala
+                                </button>
+                                <a href="@Model.Url" target="_blank" class="btn btn-primary @(string.IsNullOrEmpty(Model.Url) ? "disabled" : "")">
+                                    <span class="glyphicon glyphicon-new-window"></span> Siteye Git
+                                </a>
+                                <button type="button" class="btn btn-info" id="showPassword">
+                                    <span class="glyphicon glyphicon-eye-open"></span> Şifreyi Göster
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="panel-footer">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <small class="text-muted">
+                                Kayıt ID: @Model.Id
+                            </small>
+                        </div>
+                        <div class="col-md-6 text-right">
+                            <div class="btn-group">
+                                <a href="@Url.Action("Edit", "PasswordRecord", new { id = Model.Id })" class="btn btn-warning">
+                                    <span class="glyphicon glyphicon-edit"></span> Düzenle
+                                </a>
+                                <a href="@Url.Action("Index", "Home")" class="btn btn-default">
+                                    <span class="glyphicon glyphicon-list"></span> Listeye Dön
+                                </a>
+                                <button type="button" class="btn btn-danger" data-toggle="modal" data-target="#deleteModal">
+                                    <span class="glyphicon glyphicon-trash"></span> Sil ?
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Silme Onay Modal -->
+<div class="modal fade" id="deleteModal" tabindex="-1" role="dialog" aria-labelledby="deleteModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+                <h4 class="modal-title" id="deleteModalLabel">Şifre Kaydını Sil</h4>
+            </div>
+            <div class="modal-body">
+                <p><strong>"@Model.Title"</strong> kaydını silmek istediğinizden emin misiniz?</p>
+                <p class="text-warning"><small>Bu işlem geri alınamaz!</small></p>
+            </div>
+            <div class="modal-footer">
+                @using (Html.BeginForm("Delete", "PasswordRecord", new { id = Model.Id }, FormMethod.Post, new { @class = "inline" }))
+                {
+                    @Html.AntiForgeryToken()
+                    <button type="button" class="btn btn-default" data-dismiss="modal">İptal</button>
+                    <button type="submit" class="btn btn-danger">Sil</button>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            // Şifre göster/gizle
+            $('#togglePassword').click(function () {
+                togglePasswordVisibility();
+            });
+
+            $('#showPassword').click(function () {
+                togglePasswordVisibility();
+            });
+
+            function togglePasswordVisibility() {
+                var passwordField = $('#passwordField');
+                var icon = $('#togglePassword').find('.glyphicon');
+                var showButton = $('#showPassword');
+
+                if (passwordField.attr('type') === 'password') {
+                    passwordField.attr('type', 'text');
+                    icon.removeClass('glyphicon-eye-open').addClass('glyphicon-eye-close');
+                    showButton.html('<span class="glyphicon glyphicon-eye-close"></span> Şifreyi Gizle');
+                } else {
+                    passwordField.attr('type', 'password');
+                    icon.removeClass('glyphicon-eye-close').addClass('glyphicon-eye-open');
+                    showButton.html('<span class="glyphicon glyphicon-eye-open"></span> Şifreyi Göster');
+                }
+            }
+
+            // Kullanıcı adını kopyala
+            $('#copyUsername').click(function () {
+                var usernameField = $('#usernameField');
+                usernameField.select();
+                document.execCommand('copy');
+                showCopyFeedback($(this), 'Kullanıcı adı kopyalandı!');
+            });
+
+            // Şifreyi kopyala
+            $('#copyPassword').click(function () {
+                var passwordField = $('#passwordField');
+                passwordField.select();
+                document.execCommand('copy');
+                showCopyFeedback($(this), 'Şifre kopyalandı!');
+            });
+
+            // Tüm bilgileri kopyala
+            $('#copyAll').click(function () {
+                var textToCopy = `Site: ${$('#usernameField').val()}\nKullanıcı Adı: ${$('#usernameField').val()}\nŞifre: ${$('#passwordField').val()}`;
+
+                // Geçici textarea oluştur
+                var tempTextArea = $('<textarea>');
+                $('body').append(tempTextArea);
+                tempTextArea.val(textToCopy).select();
+                document.execCommand('copy');
+                tempTextArea.remove();
+
+                showCopyFeedback($(this), 'Tüm bilgiler kopyalandı!');
+            });
+
+            function showCopyFeedback(button, message) {
+                var originalHtml = button.html();
+                var originalText = button.text().trim();
+
+                button.html('<span class="glyphicon glyphicon-ok"></span>').prop('disabled', true);
+
+                // Toast benzeri mesaj
+                var toast = $('<div class="alert alert-success" style="position: fixed; top: 20px; right: 20px; z-index: 9999; min-width: 200px;">' + message + '</div>');
+                $('body').append(toast);
+
+                setTimeout(function () {
+                    button.html(originalHtml).prop('disabled', false);
+                    toast.fadeOut(300, function () { $(this).remove(); });
+                }, 2000);
+            }
+
+            // URL'yi yeni sekmede aç
+            $('a[target="_blank"]').click(function () {
+                if ($(this).hasClass('disabled')) {
+                    return false;
+                }
+            });
+        });
+    </script>
+
+    <style>
+        .dl-horizontal dt {
+            width: 120px;
+            text-align: left;
+            font-weight: normal;
+            color: #666;
+        }
+
+        .dl-horizontal dd {
+            margin-left: 140px;
+            margin-bottom: 10px;
+        }
+
+        .input-group {
+            max-width: 300px;
+        }
+
+        .panel-heading .label {
+            font-size: 0.8em;
+            padding: 0.3em 0.6em;
+        }
+
+        .well {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 4px;
+            padding: 15px;
+        }
+    </style>
+}

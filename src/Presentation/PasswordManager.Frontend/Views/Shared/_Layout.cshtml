@@ -1,0 +1,24 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - Password Manager</title>
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/resources/css/site.css" rel="stylesheet" />
+</head>
+<body>
+    @Html.Partial("_NavBar")
+    <div class="container">
+        @RenderBody()
+    </div>
+    <footer class="footer-box">
+        <div class="container">
+            Copyright &copy; @(DateTime.Now.Year)
+        </div>
+    </footer>
+    <script src="~/Scripts/jquery-3.4.1.min.js"></script>
+    <script src="~/Scripts/bootstrap.min.js"></script>
+    @RenderSection("scripts", required: false)
+</body>
+</html>

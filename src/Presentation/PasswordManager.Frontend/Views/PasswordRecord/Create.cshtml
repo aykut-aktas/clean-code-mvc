@@ -1,0 +1,265 @@
+﻿@model PasswordManager.ViewModel.PasswordRecord.PasswordRecordViewModel
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "Yeni Şifre Ekle";
+}
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-8 col-md-offset-2">
+            <div class="panel panel-primary">
+                <div class="panel-heading">
+                    <h3 class="panel-title">Yeni Şifre Ekle</h3>
+                </div>
+                <div class="panel-body">
+                    @using (Html.BeginForm("Create", "PasswordRecord", FormMethod.Post, new { @class = "form-horizontal", id = "createForm" }))
+                    {
+                        @Html.AntiForgeryToken()
+
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.Title, new { @class = "control-label col-md-3" })
+                            <div class="col-md-9">
+                                @Html.TextBoxFor(model => model.Title, new { @class = "form-control", placeholder = "Google Hesabım, Facebook, Banka vb." })
+                                @Html.ValidationMessageFor(model => model.Title)
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.Url, new { @class = "control-label col-md-3" })
+                            <div class="col-md-9">
+                                @Html.TextBoxFor(model => model.Url, new { @class = "form-control", placeholder = "https://example.com" })
+                                @Html.ValidationMessageFor(model => model.Url)
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.Category, new { @class = "control-label col-md-3" })
+                            <div class="col-md-9">
+                                @if (Model.AvailableCategories != null && Model.AvailableCategories.Any())
+                                {
+                                    @Html.DropDownListFor(model => model.Category,
+                                        new SelectList(Model.AvailableCategories),
+                                        "Kategori Seçin",
+                                        new { @class = "form-control", id = "Category" })
+                                }
+                                else
+                                {
+                                    <p class="text-muted">Henüz kategori bulunmuyor</p>
+                                    @Html.HiddenFor(model => model.Category, new { id = "Category" })
+                                }
+                                @Html.TextBox("NewCategory", "", new { @class = "form-control", placeholder = "Yeni kategori adı", style = "margin-top: 5px; display: none;", id = "NewCategory" })
+                                <small class="text-muted">
+                                    <a href="javascript:void(0)" id="toggleNewCategory">+ Yeni kategori ekle</a>
+                                </small>
+                                @Html.ValidationMessageFor(model => model.Category)
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.Username, new { @class = "control-label col-md-3" })
+                            <div class="col-md-9">
+                                @Html.TextBoxFor(model => model.Username, new { @class = "form-control", placeholder = "kullanici_adi veya email" })
+                                @Html.ValidationMessageFor(model => model.Username)
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.Password, new { @class = "control-label col-md-3" })
+                            <div class="col-md-9">
+                                <div class="input-group">
+                                    @Html.PasswordFor(model => model.Password, new { @class = "form-control", id = "Password", placeholder = "Şifre" })
+                                    <span class="input-group-btn">
+                                        <button class="btn btn-default" type="button" id="togglePassword">
+                                            <span class="glyphicon glyphicon-eye-open"></span>
+                                        </button>
+                                        <button class="btn btn-info" type="button" id="generatePassword">
+                                            <span class="glyphicon glyphicon-cog"></span> Üret
+                                        </button>
+                                    </span>
+                                </div>
+                                @Html.ValidationMessageFor(model => model.Password)
+                                <div class="password-strength">
+                                    <small>Güç: <span id="passwordStrength">-</span></small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Password Generator Panel -->
+                        <div class="form-group" id="passwordOptions" style="display: none;">
+                            <div class="col-md-9 col-md-offset-3">
+                                <div class="well well-sm">
+                                    <h5>Şifre Üretici</h5>
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <label>Uzunluk: <span id="lengthValue">12</span></label>
+                                            <input type="range" id="passwordLength" min="6" max="32" value="12" class="form-control">
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="checkbox">
+                                                <label>
+                                                    @Html.CheckBox("includeNumbers", true, new { id = "includeNumbers" }) Rakamlar
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="checkbox">
+                                                <label>
+                                                    @Html.CheckBox("includeSpecialChars", true, new { id = "includeSpecialChars" }) Özel Karakterler
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <button type="button" id="applyPassword" class="btn btn-success btn-sm">Şifre Üret ve Uygula</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.Notes, new { @class = "control-label col-md-3" })
+                            <div class="col-md-9">
+                                @Html.TextAreaFor(model => model.Notes, new { @class = "form-control", rows = 3, placeholder = "İsteğe bağlı notlar..." })
+                                @Html.ValidationMessageFor(model => model.Notes)
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="col-md-offset-3 col-md-9">
+                                <button type="submit" class="btn btn-primary">
+                                    <span class="glyphicon glyphicon-floppy-disk"></span> Kaydet
+                                </button>
+                                <a href="@Url.Action("Index", "Home")" class="btn btn-default">İptal</a>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            // Şifre göster/gizle
+            $('#togglePassword').click(function () {
+                var passwordField = $('#Password');
+                var icon = $(this).find('.glyphicon');
+                if (passwordField.attr('type') === 'password') {
+                    passwordField.attr('type', 'text');
+                    icon.removeClass('glyphicon-eye-open').addClass('glyphicon-eye-close');
+                } else {
+                    passwordField.attr('type', 'password');
+                    icon.removeClass('glyphicon-eye-close').addClass('glyphicon-eye-open');
+                }
+            });
+
+            // Yeni kategori toggle
+            $('#toggleNewCategory').click(function () {
+                var newCategory = $('#NewCategory');
+                var categorySelect = $('#Category');
+                if (newCategory.is(':visible')) {
+                    newCategory.hide();
+                    categorySelect.show();
+                    $(this).text('+ Yeni kategori ekle');
+                } else {
+                    newCategory.show();
+                    categorySelect.hide();
+                    $(this).text('- Mevcut kategori seç');
+                }
+            });
+
+            $('#Category').change(function () {
+                if ($(this).val()) {
+                    $('#NewCategory').val('');
+                }
+            });
+
+            $('#NewCategory').on('input', function () {
+                if ($(this).val()) {
+                    $('#Category').val('');
+                }
+            });
+
+            // Şifre üretici toggle
+            $('#generatePassword').click(function () {
+                $('#passwordOptions').slideToggle();
+            });
+
+            // Şifre uzunluğu değeri
+            $('#passwordLength').on('input', function () {
+                $('#lengthValue').text($(this).val());
+            });
+
+            // Şifre üret ve uygula
+            $('#applyPassword').click(function () {
+                var length = $('#passwordLength').val();
+                var includeNumbers = $('#includeNumbers').is(':checked');
+                var includeSpecialChars = $('#includeSpecialChars').is(':checked');
+
+                $.post('@Url.Action("GeneratePassword", "PasswordRecord")', {
+                    length: length,
+                    includeNumbers: includeNumbers,
+                    includeSpecialChars: includeSpecialChars
+                }, function (data) {
+                    $('#Password').val(data.password);
+                    updatePasswordStrength(data.strength);
+                    $('#passwordOptions').slideUp();
+                });
+            });
+
+            // Şifre gücü kontrolü
+            $('#Password').on('input', function () {
+                var password = $(this).val();
+                if (password.length > 0) {
+                    $.post('@Url.Action("CheckPasswordStrength", "PasswordRecord")', { password: password }, function (data) {
+                        updatePasswordStrength(data.strength);
+                    });
+                } else {
+                    $('#passwordStrength').text('-').removeClass('text-danger text-warning text-success');
+                }
+            });
+
+            function updatePasswordStrength(strength) {
+                $('#passwordStrength').text(strength).removeClass('text-danger text-warning text-success')
+                    .addClass(strength === 'Zayıf' ? 'text-danger' : strength === 'Orta' ? 'text-warning' : 'text-success');
+            }
+
+            // FORM SUBMIT - YENİ ÇÖZÜM
+            $('#createForm').on('submit', function (e) {
+                var categorySelect = $('#Category');
+                var newCategoryInput = $('#NewCategory');
+
+                var selectedCategory = categorySelect.val();
+                var newCategoryValue = newCategoryInput.val().trim();
+
+                console.log('Selected Category:', selectedCategory);
+                console.log('New Category Value:', newCategoryValue);
+
+                // Eğer yeni kategori girildiyse
+                if (newCategoryValue) {
+                    // Dropdown'a yeni kategoriyi ekle ve seç
+                    if (categorySelect.find('option[value="' + newCategoryValue + '"]').length === 0) {
+                        categorySelect.append($('<option>', {
+                            value: newCategoryValue,
+                            text: newCategoryValue
+                        }));
+                    }
+                    categorySelect.val(newCategoryValue);
+                }
+
+                // Kategori seçili mi kontrol et
+                var finalCategory = categorySelect.val();
+                console.log('Final Category:', finalCategory);
+
+                if (!finalCategory) {
+                    e.preventDefault();
+                    alert('Lütfen bir kategori seçin veya yeni kategori girin.');
+                    return false;
+                }
+
+                return true;
+            });
+        });
+    </script>
+}
